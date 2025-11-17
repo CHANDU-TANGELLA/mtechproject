@@ -1,0 +1,173 @@
+{% load static %}
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<title>Online No Due Clearance System</title>
+<meta name="keywords" content="" />
+<meta name="Premium Series" content="" />
+<link href="{% static 'default.css' %}" rel="stylesheet" type="text/css" media="screen" />
+<script language="javascript">
+	function validate(formObj)
+	{
+	if(formObj.t1.value.length==0)
+	{
+	alert("Please Enter Employee name");
+	formObj.t1.focus();
+	return false;
+	}
+	if(formObj.t3.value.length==0)
+	{
+	alert("Please Enter Contact No");
+	formObj.t3.focus();
+	return false;
+	}
+	if(formObj.t3.value.length==0)
+	{
+	alert("Please Enter Contact No");
+	formObj.t3.focus();
+	return false;
+	}
+	if(isNaN(formObj.t3.value)){
+		alert("Contact No must be numeric");
+		formObj.t3.focus();
+		return false;
+	}
+	if(formObj.t4.value.length==0)
+	{
+	alert("Please Enter Email Id");
+	formObj.t4.focus();
+	return false;
+	}
+	var filter = /^([a-zA-Z0-9_\.\-])+\@([a-z]+\.)+(com)+$/;
+    if (!filter.test(formObj.t4.value)) {
+		window.alert('Please enter valid email address');
+		formObj.t4.focus();
+		return false;
+	}
+	if(formObj.t5.value.length==0)
+	{
+	alert("Please Enter Qualification");
+	formObj.t5.focus();
+	return false;
+	}
+	if(formObj.t6.value.length==0)
+	{
+	alert("Please Enter Experience");
+	formObj.t6.focus();
+	return false;
+	}
+	if(formObj.t8.value.length==0)
+	{
+	alert("Please Enter Username");
+	formObj.t8.focus();
+	return false;
+	}
+	if(formObj.t9.value.length==0)
+	{
+	alert("Please Enter Password");
+	formObj.t9.focus();
+	return false;
+	}
+	return true;
+	}
+	</script>
+<style>
+body {
+  background-image: url("{% static 'images/back.jpg' %}");
+}
+</style>
+</head>
+<body>
+<!-- start header -->
+<div id="header">
+	<div id="logo">
+		<span><font size="4" color="white" align="left"><br/>AI-Based Automated Clearance System
+
+
+</center></span>
+		
+	</div>
+	<div id="menu">
+		<ul id="main">
+			<li class="current_page_item"><a href="{% url 'AddEmployee' %}"><font size="3" color="white">Add New Employee</a></li>
+			<li><a href="{% url 'AddStudent' %}"><font size="3" color="white">Add New Students</a></li>
+			<li><a href="{% url 'ViewEmployees' %}"><font size="3" color="white">View Employees</a></li>	
+			<li><a href="{% url 'ViewPayments' %}"><font size="3" color="white">View Payments</a></li>
+			<li><a href="{% url 'index' %}"><font size="3" color="white">Logout</a></li>
+		</ul>	
+		
+	</div>
+	
+</div>
+
+<div id="wrapper">
+	<!-- start page -->
+	<div id="page">
+		 
+		 <form name="f1" method="post" action="{% url 'AddEmployeeAction' %}" OnSubmit="return validate(this)">
+	{% csrf_token %}
+		<!-- start content -->
+		<div id="content">
+		<div class="flower"><img src="{% static 'images/tra.jpg' %}" alt="" width="600" height="200" /></center></div>
+			<br/><br/>
+			<div class="flower"><center><h1>
+			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			Add Employee Page<h1></div>
+			<br/>
+		
+			
+		<center><font face="verdana" color="blue">{{ data|safe }}</center></font>
+	
+		
+			<table align="center" width="30%" >
+			 <tr><td><font size="3" color="black"><b>Employee&nbsp;Name</b></td>
+			 <td><input type="text" name="t1" style="font-family: Comic Sans MS" size="25"></td></tr>
+         
+		  <tr><td><font size="3" color="black"><b>Gender</b></td><td><select name="t2">
+		  <option value="Male">Male</option>
+		  <option value="Female">Female</option>
+		  </td></tr>
+
+			<tr><td><font size="3" color="black"><b>Contact&nbsp;No</b></td>
+			<td><input name="t3" type="Text" size="15"></td></td></tr>
+
+		    
+		   <tr><td><font size="3" color="black"><b>Email&nbsp;Id</b></td><td><input type="text" name="t4" style="font-family: Comic Sans MS" size="20"/></td></tr>
+
+          <tr><td><font size="3" color="black"><b>Qualification</b></td><td><input name="t5" type="Text" size="40"></td></td></tr>
+
+		  <tr><td><font size="3" color="black"><b>Experience</b></td><td><input name="t6" type="Text" size="40"></td></td></tr>
+
+		  <tr><td><font size="3" color="black"><b>User&nbsp;Role</b></td><td><select name="t7">
+		  <option value="Accounts">Accounts</option>
+<option value="Library">Library</option>
+<option value="Hostel">Hostel</option>
+<option value="Exam Fee Dept">Exam Fee Dept</option>
+<option value="HOD Lab Returns">HOD Lab Returns</option>
+		  </td></td></tr>
+
+		   <tr><td><font size="3" color="black"><b>Username</b></td><td><input name="t8" type="Text" size="40"></td></td></tr>
+		 <tr><td><font size="3" color="black"><b>Password</b></td><td><input name="t9" type="password" size="40"></td></td></tr>
+
+			<tr><td></td><td><input type="submit" value="Submit"></td>
+			</table></form>
+			</table>
+			</center><br /><div class="post">
+				
+				<div class="entry">
+					
+				</div>
+			</div>
+		</div>
+		<!-- end content -->
+		<!-- start sidebars -->
+		
+		<!-- end sidebars -->
+		<div style="clear: both;">&nbsp;</div>
+	</div>
+	<!-- end page -->
+</div>
+</body>
+</html>
+
+
